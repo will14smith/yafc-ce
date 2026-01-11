@@ -526,17 +526,6 @@ internal partial class FactorioDataDeserializer {
         }
     }
 
-    private class SurfaceHandle {
-        public IntPtr Ptr;
-        public bool Loaded;
-
-        public SurfaceHandle() { }
-        public SurfaceHandle(IntPtr ptr) {
-            Ptr = ptr;
-            Loaded = true;
-        }
-    }
-
     /// <summary>
     /// A lookup table from (prototype, name) (e.g. ("item", "speed-module")) to subtype (e.g. "module").
     /// This is used to determine the correct concrete type when constructing an item or entity by name.
