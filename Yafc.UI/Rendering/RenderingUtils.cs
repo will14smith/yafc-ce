@@ -230,7 +230,7 @@ public static class RenderingUtils {
         setColor(SchemeColor.ErrorIconAlt, ColorFromHex(0xf44336));      // Lighter red icons for dark mode
 
         // Grey group - neutral/disabled colors
-        setColor(SchemeColor.Grey, ColorFromHex(0x343434));              // Dark grey
+        setColor(SchemeColor.Grey, ColorFromHex(0x242424));              // Dark grey
         setColor(SchemeColor.GreyAlt, ColorFromHex(0x545454));           // Lighter grey
         setColor(SchemeColor.GreyText, White);                           // White text on grey
         setColor(SchemeColor.GreyTextFaint, WhiteTransparent);           // Faded white text
