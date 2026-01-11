@@ -192,13 +192,13 @@ public static class RenderingUtils {
         setColor(SchemeColor.Reserved1, ColorFromHex(0x1b5e20));
 
         // Pure colors (always the same regardless of theme)
-        setColor(SchemeColor.PureBackground, Black);
+        setColor(SchemeColor.PureBackground, ColorFromHex(0x242424));
         setColor(SchemeColor.PureForeground, White);
         setColor(SchemeColor.Source, White);
         setColor(SchemeColor.SourceFaint, WhiteTransparent);
 
         // Background group - main UI background colors
-        setColor(SchemeColor.Background, ColorFromHex(0x141414));        // Dark grey background
+        setColor(SchemeColor.Background, ColorFromHex(0x313131));        // Dark grey background
         setColor(SchemeColor.BackgroundAlt, Black);                      // Black alternative
         setColor(SchemeColor.BackgroundText, White);                     // White text on background
         setColor(SchemeColor.BackgroundTextFaint, WhiteTransparent);     // Faded white text
