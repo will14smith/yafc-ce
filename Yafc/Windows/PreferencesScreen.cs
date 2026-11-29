@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using SDL2;
 using Yafc.I18n;
 using Yafc.Model;
 using Yafc.UI;
@@ -197,6 +198,27 @@ public class PreferencesScreen : PseudoScreen {
 
         if (gui.BuildCheckBox(LSs.PrefsShowInaccessibleMilestoneOverlays, preferences.showMilestoneOnInaccessible, out bool showMilestoneOnInaccessible)) {
             preferences.RecordUndo().showMilestoneOnInaccessible = showMilestoneOnInaccessible;
+        }
+
+        if (gui.BuildCheckBox(LSs.PrefsMcpEnabled, Preferences.Instance.mcpEnabled, out newValue)) {
+            Preferences.Instance.mcpEnabled = newValue;
+            Preferences.Instance.Save();
+            McpController.Apply();
+        }
+
+        if (Preferences.Instance.mcpEnabled) {
+            using (gui.EnterRow()) {
+                gui.BuildText(LSs.PrefsMcpPort, topOffset: 0.5f);
+                if (gui.BuildIntegerInput(Preferences.Instance.mcpPort, out int newPort) && newPort is >= 1024 and <= 65535) {
+                    Preferences.Instance.mcpPort = newPort;
+                    Preferences.Instance.Save();
+                    McpController.Apply();
+                }
+            }
+
+            if (gui.BuildButton(LSs.PrefsMcpCopyConfig)) {
+                _ = SDL.SDL_SetClipboardText(McpController.clientConfig);
+            }
         }
     }
 
