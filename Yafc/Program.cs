@@ -74,7 +74,9 @@ public static class Program {
         }
         else {
             _ = new WelcomeScreen(cliProject);
+            McpController.Apply();
             Ui.MainLoop();
+            McpController.Stop();
         }
     }
 }

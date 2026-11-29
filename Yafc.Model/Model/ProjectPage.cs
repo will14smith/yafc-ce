@@ -81,6 +81,11 @@ public class ProjectPage : ModelObject<Project> {
         return Task.CompletedTask;
     }
 
+    /// <summary>
+    /// Gets whether a solve of this page is currently running.
+    /// </summary>
+    public bool isSolving => currentSolvingVersion != 0;
+
     public bool IsSolutionStale() => content != null && actualVersion > lastSolvedVersion && currentSolvingVersion == 0;
 
     protected internal override void ThisChanged(bool visualOnly) {

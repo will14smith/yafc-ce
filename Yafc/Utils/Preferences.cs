@@ -94,6 +94,18 @@ public class Preferences {
     /// </summary>
     public bool useMostRecentSave { get; set; } = true;
 
+    /// <summary>
+    /// When enabled, YAFC hosts an MCP server on the loopback interface so AI clients can read and edit the open project.
+    /// </summary>
+    public bool mcpEnabled { get; set; }
+
+    public int mcpPort { get; set; } = 5189;
+
+    /// <summary>
+    /// The bearer token MCP clients must present. Generated automatically the first time the server is enabled.
+    /// </summary>
+    public string? mcpToken { get; set; }
+
     public void AddProject(string dataPath, string modsPath, string projectPath, bool expensive, bool netProduction) {
         recentProjects = [.. recentProjects.Where(x => string.Compare(projectPath, x.path, StringComparison.InvariantCultureIgnoreCase) != 0)
             .Prepend(new ProjectDefinition(dataPath, modsPath, projectPath, expensive, netProduction))];
