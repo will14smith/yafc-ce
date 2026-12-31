@@ -200,7 +200,7 @@ public class PreferencesScreen : PseudoScreen {
             preferences.RecordUndo().showMilestoneOnInaccessible = showMilestoneOnInaccessible;
         }
 
-        if (gui.BuildCheckBox(LSs.PrefsMcpEnabled, Preferences.Instance.mcpEnabled, out newValue)) {
+        if (gui.BuildCheckBox(LSs.PrefsMcpEnabled, Preferences.Instance.mcpEnabled, out bool newValue)) {
             Preferences.Instance.mcpEnabled = newValue;
             Preferences.Instance.Save();
             McpController.Apply();

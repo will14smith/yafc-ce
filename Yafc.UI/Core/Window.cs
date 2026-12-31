@@ -149,6 +149,9 @@ public abstract partial class Window : IDisposable {
 
             MainRender();
             surface.Present();
+            
+            // Drawing the panels may have moved the tooltip's object away from the mouse, for example after a scroll.
+            HideTooltipIfMouseLeft();
         }
         finally {
             rendering = false;
